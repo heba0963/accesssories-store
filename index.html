@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxus Schmuck - Premium Jewelry Germany</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body dir="ltr">
+    <header>
+        <nav class="container">
+            <a href="#" class="logo" data-de="Luxus Schmuck" data-ar="الجواهر الفاخرة">Luxus Schmuck</a>
+            
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="#home" data-de="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="#categories" data-de="Kategorien" data-ar="الفئات">Kategorien</a></li>
+                    <li><a href="#products" data-de="Produkte" data-ar="المنتجات">Produkte</a></li>
+                    <li><a href="#contact" data-de="Kontakt" data-ar="اتصل بنا">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <button class="language-toggle" onclick="toggleLanguage()">
+                    <span id="langText">العربية</span>
+                </button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <span data-de="🛒 Warenkorb" data-ar="🛒 السلة">🛒 Warenkorb</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 data-de="Exquisite <span>Schmuck</span> Kollektion" data-ar="مجموعة <span>مجوهرات</span> راقية">
+                        Exquisite <span>Schmuck</span> Kollektion
+                    </h1>
+                    <p data-de="Entdecken Sie unsere handverlesene Auswahl an luxuriösen Schmuckstücken, gefertigt von den besten Kunsthandwerkern Deutschlands." 
+                       data-ar="اكتشف مجموعتنا المختارة بعناية من القطع الفاخرة، المصنوعة من قبل أفضل الحرفيين في ألمانيا.">
+                        Entdecken Sie unsere handverlesene Auswahl an luxuriösen Schmuckstücken, gefertigt von den besten Kunsthandwerkern Deutschlands.
+                    </p>
+                    <button class="hero-btn" onclick="scrollToProducts()" data-de="Jetzt Einkaufen" data-ar="تسوق الآن">
+                        Jetzt Einkaufen
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-jewelry">💎</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title" data-de="Unsere Kategorien" data-ar="فئاتنا">Unsere Kategorien</h2>
+            
+            <div class="category-grid">
+                <div class="category-card" onclick="filterProducts('rings')">
+                    <div class="category-image">💍</div>
+                    <div class="category-info">
+                        <h3 data-de="Ringe" data-ar="خواتم">Ringe</h3>
+                        <p data-de="Elegante Ringe für jeden Anlass" data-ar="خواتم أنيقة لكل مناسبة">Elegante Ringe für jeden Anlass</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('necklaces')">
+                    <div class="category-image">📿</div>
+                    <div class="category-info">
+                        <h3 data-de="Halsketten" data-ar="قلادات">Halsketten</h3>
+                        <p data-de="Luxuriöse Halsketten mit Stil" data-ar="قلادات فاخرة بأناقة">Luxuriöse Halsketten mit Stil</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('earrings')">
+                    <div class="category-image">💎</div>
+                    <div class="category-info">
+                        <h3 data-de="Ohrringe" data-ar="أقراط">Ohrringe</h3>
+                        <p data-de="Funkelnde Ohrringe für Sie" data-ar="أقراط متألقة لك">Funkelnde Ohrringe für Sie</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('bracelets')">
+                    <div class="category-image">⌚</div>
+                    <div class="category-info">
+                        <h3 data-de="Armbänder" data-ar="أساور">Armbänder</h3>
+                        <p data-de="Raffinierte Armbänder" data-ar="أساور راقية">Raffinierte Armbänder</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title" data-de="Unsere Produkte" data-ar="منتجاتنا">Unsere Produkte</h2>
+            
+            <div class="product-filters">
+                <button class="filter-btn active" onclick="filterProducts('all')" data-de="Alle" data-ar="الكل">Alle</button>
+                <button class="filter-btn" onclick="filterProducts('rings')" data-de="Ringe" data-ar="خواتم">Ringe</button>
+                <button class="filter-btn" onclick="filterProducts('necklaces')" data-de="Halsketten" data-ar="قلادات">Halsketten</button>
+                <button class="filter-btn" onclick="filterProducts('earrings')" data-de="Ohrringe" data-ar="أقراط">Ohrringe</button>
+                <button class="filter-btn" onclick="filterProducts('bracelets')" data-de="Armbänder" data-ar="أساور">Armbänder</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-de="Kontakt" data-ar="الاتصال">Kontakt</h3>
+                    <p>📞 +49 30 12345678</p>
+                    <p>📧 info@luxus-schmuck.de</p>
+                    <p data-de="📍 Berlin, Deutschland" data-ar="📍 برلين، ألمانيا">📍 Berlin, Deutschland</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-de="Unsere Services" data-ar="خدماتنا">Unsere Services</h3>
+                    <p data-de="Kostenloser Versand in Deutschland" data-ar="شحن مجاني في ألمانيا">Kostenloser Versand in Deutschland</p>
+                    <p data-de="30 Tage Rückgaberecht" data-ar="حق الإرجاع لمدة 30 يوماً">30 Tage Rückgaberecht</p>
+                    <p data-de="Lebenslange Garantie" data-ar="ضمان مدى الحياة">Lebenslange Garantie</p>
+                    <p data-de="Maßanfertigung" data-ar="تصنيع حسب الطلب">Maßanfertigung</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-de="Folgen Sie uns" data-ar="تابعنا">Folgen Sie uns</h3>
+                    <p>Facebook | Instagram</p>
+                    <p>Twitter | LinkedIn</p>
+                    <p data-de="Newsletter abonnieren" data-ar="اشترك في النشرة الإخبارية">Newsletter abonnieren</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-de="© 2024 Luxus Schmuck. Alle Rechte vorbehalten." data-ar="© 2024 الجواهر الفاخرة. جميع الحقوق محفوظة.">
+                    © 2024 Luxus Schmuck. Alle Rechte vorbehalten.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3 data-de="Warenkorb" data-ar="سلة التسوق">Warenkorb</h3>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+            </div>
+            <div class="cart-total" id="cartTotal">Gesamt: 0,00 €</div>
+            <button class="checkout-btn" onclick="checkout()" data-de="Zur Kasse" data-ar="إتمام الشراء">
+                Zur Kasse
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
